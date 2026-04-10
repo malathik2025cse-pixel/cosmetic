@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeautyGlow Cosmetic Store</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ffe6f0, #fff5f8);
+}
+
+header {
+    background: linear-gradient(to right, #ff4d94, #ff66b2);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: #ff80b3;
+    color: white;
+    font-weight: bold;
+}
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+button {
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cart-btn {
+    background: #ff4d94;
+    color: white;
+}
+
+.buy-btn {
+    background: linear-gradient(to right, #00c853, #64dd17);
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #ff4d94;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💄 BeautyGlow Store</h1>
+    <p>Elegant Makeup Collection ✨</p>
+</header>
+
+<nav>
+    <div>Home | Products | Contact</div>
+    <div>🛒 Cart: <span id="cartCount">0</span></div>
+</nav>
+
+<section class="products">
+
+<!-- 1 Lipstick -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa" alt="Lipstick">
+    <h3>Lipstick</h3>
+    <p>₹299</p>
+    <button class="cart-btn" onclick="addToCart('Lipstick')">Add to Cart</button>
+    <button class="buy-btn" onclick="buyNow('Lipstick')">Buy Now</button>
+</div>
+
+<!-- 2 Foundation -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be" alt="Foundation">
+    <h3>Foundation</h3>
+    <p>₹499</p>
+    <button class="cart-btn" onclick="addToCart('Foundation')">Add to Cart</button>
+    <button class="buy-btn" onclick="buyNow('Foundation')">Buy Now</button>
+</div>
+
+<!-- 3 Eye Shadow -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd" alt="Eye Shadow">
+    <h3>Eye Shadow</h3>
+    <p>₹699</p>
+    <button class="cart-btn" onclick="addToCart('Eye Shadow')">Add to Cart</button>
+    <button class="buy-btn" onclick="buyNow('Eye Shadow')">Buy Now</button>
+</div>
+
+<!-- 4 Blush (FIXED IMAGE) -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348" alt="Blush">
+    <h3>Blush</h3>
+    <p>₹399</p>
+    <button class="cart-btn" onclick="addToCart('Blush')">Add to Cart</button>
+    <button class="buy-btn" onclick="buyNow('Blush')">Buy Now</button>
+</div>
+
+<!-- 5 Makeup Brush -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad" alt="Brush">
+    <h3>Makeup Brush</h3>
+    <p>₹349</p>
+    <button class="cart-btn" onclick="addToCart('Brush')">Add to Cart</button>
+    <button class="buy-btn" onclick="buyNow('Brush')">Buy Now</button>
+</div>
+
+</section>
+
+<footer>
+    <p>© 2026 BeautyGlow | Cosmetic Store 💖</p>
+</footer>
+
+<script>
+let count = 0;
+
+function addToCart(product) {
+    count++;
+    document.getElementById("cartCount").innerText = count;
+    alert(product + " added to cart!");
+}
+
+function buyNow(product) {
+    alert("You selected to buy " + product);
+}
+</script>
+
+</body>
+</html>
